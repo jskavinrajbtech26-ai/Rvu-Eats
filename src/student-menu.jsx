@@ -243,6 +243,7 @@ function MenuView({ refine, setRefine, availableCartLines, campusCombo, canteenF
               <button
                 key={d.id}
                 type="button"
+                aria-pressed={dietFilter === d.id}
                 onClick={() => setDietFilter(d.id)}
                 className={`btn btn-sm rounded-3 fw-bold ${
                   dietFilter === d.id ? 'rvu-btn-coral' : 'btn-outline-secondary'
@@ -254,6 +255,7 @@ function MenuView({ refine, setRefine, availableCartLines, campusCombo, canteenF
     
             <button
               type="button"
+              aria-pressed={under100Only}
               onClick={() => setUnder100Only((v) => !v)}
               className={`btn btn-sm rounded-3 fw-bold ${
                 under100Only ? 'rvu-btn-coral' : 'btn-outline-secondary'
@@ -264,6 +266,7 @@ function MenuView({ refine, setRefine, availableCartLines, campusCombo, canteenF
     
             <button
               type="button"
+              aria-pressed={inStockOnly}
               onClick={() => setInStockOnly((v) => !v)}
               className={`btn btn-sm rounded-3 fw-bold ${
                 inStockOnly ? 'rvu-btn-coral' : 'btn-outline-secondary'

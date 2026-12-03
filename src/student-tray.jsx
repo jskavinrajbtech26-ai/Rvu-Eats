@@ -153,6 +153,7 @@ function TrayDrawer({ availableCartLines, canonicalBill, checkoutLocationError, 
                                         -1
                                       )
                                     }
+                                    aria-label={`Decrease ${line.dish.name} quantity`}
                                     className="btn rvu-btn-emerald"
                                   >
                                     <Minus size={12} />
@@ -169,6 +170,7 @@ function TrayDrawer({ availableCartLines, canonicalBill, checkoutLocationError, 
                                         1
                                       )
                                     }
+                                    aria-label={`Increase ${line.dish.name} quantity`}
                                     className="btn rvu-btn-emerald"
                                   >
                                     <Plus size={12} />
@@ -216,7 +218,7 @@ function TrayDrawer({ availableCartLines, canonicalBill, checkoutLocationError, 
                     {canonicalBill.selectedSlot?.available &&
                       typeof canonicalBill.selectedSlot.minsToCutoff === 'number' && (
                         <small className="text-success fw-semibold d-block mt-1">
-                          Cutoff closes in {canonicalBill.selectedSlot.minsToCutoff} min(s)
+                          Cutoff closes in {canonicalBill.selectedSlot.minsToCutoff} min(s),{' '}
                           {canonicalBill.selectedSlot.remaining} live spots left.
                         </small>
                       )}
