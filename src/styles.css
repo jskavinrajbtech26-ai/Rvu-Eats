@@ -1,0 +1,577 @@
+/* RVU Eats global styles (palette, Bootstrap overrides, animations). Owner: Person 4 */
+  /* Primitive colour tokens: every literal lives here once. Semantic tokens reference these. */
+  :root {
+    --a-111827-32: rgba(17, 24, 39, 0.32);
+    --a-f59e0b-00: rgba(245, 158, 11, 0);
+    --a-f59e0b-65: rgba(245, 158, 11, 0.65);
+    --a-ffffff-05: rgba(255, 255, 255, 0.05);
+    --c-052e16: #052E16;
+    --c-090d16: #090D16;
+    --c-0e1421: #0E1421;
+    --c-111827: #111827;
+    --c-131a29: #131A29;
+    --c-15803d: #15803D;
+    --c-1c2538: #1C2538;
+    --c-1f2937: #1F2937;
+    --c-27324a: #27324A;
+    --c-450a0a: #450A0A;
+    --c-4ade80: #4ADE80;
+    --c-4b5563: #4B5563;
+    --c-4c0519: #4C0519;
+    --c-6b7280: #6B7280;
+    --c-9ca3af: #9CA3AF;
+    --c-b91c1c: #B91C1C;
+    --c-be123c: #BE123C;
+    --c-d97706: #D97706;
+    --c-e11d48: #E11D48;
+    --c-e5e7eb: #E5E7EB;
+    --c-f3f4f6: #F3F4F6;
+    --c-f87171: #F87171;
+    --c-f9fafb: #F9FAFB;
+    --c-fb7185: #FB7185;
+    --c-fbbf24: #FBBF24;
+    --c-fde047: #FDE047;
+    --c-ffffff: #FCFDFE;
+    --qr-paper: #FFFFFF;
+  }
+
+  /* =========================================================================
+     ACTIVE PALETTE: MIDNIGHT SLATE & CORAL (Gen-Z & Dark-Mode Native)
+     ========================================================================= */
+  :root {
+    --brand-anchor: var(--c-111827);
+    --brand-anchor-hover: var(--c-1f2937);
+    --brand-cta: var(--c-e11d48);
+    --brand-cta-hover: var(--c-be123c);
+    --brand-accent: var(--c-fbbf24);
+    --brand-accent-hover: var(--c-d97706);
+    --brand-accent-bright: var(--c-fde047);
+    --brand-accent-text: var(--c-111827);
+    --brand-cta-dark-text: var(--c-fb7185);
+    --hero-gradient: linear-gradient(135deg, var(--c-111827) 0%, var(--c-1f2937) 56%, var(--c-4c0519) 100%);
+    --card-hover-shadow: 0 12px 24px -8px var(--a-111827-32);
+
+    --bg-page: var(--c-f9fafb);
+    --bg-card: var(--c-ffffff);
+    --bg-alt: var(--c-f3f4f6);
+    --text-main: var(--c-111827);
+    --text-sub: var(--c-4b5563);
+    --border-col: var(--c-e5e7eb);
+    --input-bg: var(--c-ffffff);
+    --placeholder-col: var(--c-6b7280);
+  }
+  :root[data-bs-theme="dark"],
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg-page: var(--c-090d16);
+    --bg-card: var(--c-131a29);
+    --bg-alt: var(--c-1c2538);
+    --text-main: var(--c-f9fafb);
+    --text-sub: var(--c-9ca3af);
+    --border-col: var(--c-27324a);
+    --input-bg: var(--c-0e1421);
+    --placeholder-col: var(--c-9ca3af);
+  }
+
+  /* =========================================================================
+     SHARED SEMANTIC TOKENS & BOOTSTRAP 5 SURFACE BINDINGS
+     ========================================================================= */
+  :root,
+  [data-bs-theme="light"],
+  [data-bs-theme="dark"] {
+    --bs-primary: var(--brand-anchor);
+    --bs-danger: var(--brand-cta);
+    --bs-warning: var(--brand-accent);
+    --bs-body-bg: var(--bg-page);
+    --bs-body-color: var(--text-main);
+    --bs-secondary-color: var(--text-sub);
+    --bs-tertiary-bg: var(--bg-alt);
+    --bs-secondary-bg: var(--bg-alt);
+    --bs-border-color: var(--border-col);
+
+    /* Protected Dietary Tokens (isolated from brand buttons across all 8 modes) */
+    --diet-veg-bg: var(--c-15803d);
+    --diet-veg-text: var(--c-ffffff);
+    --diet-nonveg-bg: var(--c-b91c1c);
+    --diet-nonveg-text: var(--c-ffffff);
+  }
+
+  [data-bs-theme="dark"],
+  [data-theme="dark"] {
+    --diet-veg-bg: var(--c-4ade80);
+    --diet-veg-text: var(--c-052e16);
+    --diet-nonveg-bg: var(--c-f87171);
+    --diet-nonveg-text: var(--c-450a0a);
+  }
+
+  .rvu-badge-veg {
+    background-color: var(--diet-veg-bg) !important;
+    color: var(--diet-veg-text) !important;
+    font-weight: 800;
+  }
+  .rvu-badge-nonveg {
+    background-color: var(--diet-nonveg-bg) !important;
+    color: var(--diet-nonveg-text) !important;
+    font-weight: 800;
+  }
+
+  html,
+  body,
+  #root,
+  .rvu-app-shell {
+    min-height: 100vh;
+    background-color: var(--bg-page) !important;
+    color: var(--text-main) !important;
+    transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+  }
+
+  .text-body-secondary {
+    color: var(--text-sub) !important;
+  }
+
+  .rvu-navbar {
+    background-color: var(--bg-card) !important;
+    border-color: var(--border-col) !important;
+    color: var(--text-main) !important;
+  }
+
+  /* Semantic Brand Utility Classes mapped dynamically to active palette */
+  .rvu-bg-emerald { background-color: var(--brand-anchor) !important; color: var(--c-ffffff) !important; }
+  .rvu-bg-coral { background-color: var(--brand-cta) !important; color: var(--c-ffffff) !important; }
+  .rvu-bg-saffron {
+    background-color: var(--brand-accent) !important;
+    color: var(--brand-accent-text) !important;
+    font-weight: 800;
+  }
+
+  .rvu-text-emerald { color: var(--brand-anchor) !important; }
+  [data-bs-theme="dark"] .rvu-text-emerald { color: var(--brand-accent-bright) !important; }
+  .rvu-text-coral { color: var(--brand-cta) !important; }
+  [data-bs-theme="dark"] .rvu-text-coral { color: var(--brand-cta-dark-text) !important; }
+  .rvu-text-saffron { color: var(--brand-accent-bright) !important; }
+
+  .rvu-border-saffron { border-color: var(--brand-accent) !important; }
+  .rvu-border-emerald { border-color: var(--brand-anchor) !important; }
+
+  .rvu-btn-emerald {
+    background-color: var(--brand-anchor);
+    border-color: var(--brand-anchor);
+    color: var(--c-ffffff);
+    font-weight: 700;
+  }
+  .rvu-btn-emerald:hover, .rvu-btn-emerald:focus-visible {
+    background-color: var(--brand-anchor-hover);
+    border-color: var(--brand-anchor-hover);
+    color: var(--c-ffffff);
+  }
+
+  .rvu-btn-coral {
+    background-color: var(--brand-cta);
+    border-color: var(--brand-cta);
+    color: var(--c-ffffff);
+    font-weight: 700;
+  }
+  .rvu-btn-coral:hover, .rvu-btn-coral:focus-visible {
+    background-color: var(--brand-cta-hover);
+    border-color: var(--brand-cta-hover);
+    color: var(--c-ffffff);
+  }
+  .rvu-btn-coral:disabled {
+    opacity: 0.52;
+    cursor: not-allowed;
+  }
+
+  /* Enforce dark anchor text on Gold/Amber/Saffron highlight buttons for WCAG AA+ contrast */
+  .rvu-btn-saffron {
+    background-color: var(--brand-accent);
+    border-color: var(--brand-accent);
+    color: var(--brand-accent-text) !important;
+    font-weight: 800;
+  }
+  .rvu-btn-saffron:hover, .rvu-btn-saffron:focus-visible {
+    background-color: var(--brand-accent-hover);
+    border-color: var(--brand-accent-hover);
+    color: var(--brand-accent-text) !important;
+  }
+
+  .rvu-card,
+  .card.rvu-card,
+  .modal-content.rvu-card,
+  .offcanvas.rvu-card {
+    background-color: var(--bg-card) !important;
+    border-color: var(--border-col) !important;
+    color: var(--text-main) !important;
+  }
+
+  .rvu-surface-box {
+    background-color: var(--bg-alt) !important;
+    border-color: var(--border-col) !important;
+    color: var(--text-main) !important;
+  }
+
+  .form-control,
+  .form-select,
+  .input-group-text {
+    background-color: var(--input-bg) !important;
+    border-color: var(--border-col) !important;
+    color: var(--text-main) !important;
+  }
+
+  .form-control::placeholder {
+    color: var(--placeholder-col) !important;
+    opacity: 0.78;
+  }
+
+  .border,
+  .border-top,
+  .border-bottom {
+    border-color: var(--border-col) !important;
+  }
+
+  [data-bs-theme="dark"] .table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--text-main);
+    --bs-table-border-color: var(--border-col);
+    --bs-table-hover-bg: var(--a-ffffff-05);
+  }
+
+  .list-group-item {
+    background-color: var(--bg-alt);
+    border-color: var(--border-col);
+    color: var(--text-main);
+  }
+
+  .list-group-item.active.rvu-bg-emerald {
+    background-color: var(--brand-anchor) !important;
+    color: var(--c-ffffff) !important;
+  }
+
+  .nav-tabs {
+    border-bottom-color: var(--border-col);
+  }
+
+  .nav-tabs .nav-link {
+    color: var(--text-sub);
+  }
+
+  .nav-tabs .nav-link.active {
+    background-color: var(--bg-alt);
+    border-color: var(--border-col) var(--border-col) transparent;
+    color: var(--text-main);
+  }
+
+  [data-bs-theme="dark"] .nav-tabs .nav-link.active {
+    color: var(--brand-accent-bright);
+  }
+
+  .rvu-hero-gradient {
+    background: var(--hero-gradient) !important;
+    color: var(--c-ffffff) !important;
+    border: 1px solid var(--brand-accent) !important;
+  }
+
+  .rvu-dish-card {
+    --tilt-rx: 0deg;
+    --tilt-ry: 0deg;
+    --glare-x: 50%;
+    --glare-y: 50%;
+    --glare-opacity: 0;
+    position: relative;
+    will-change: transform, opacity;
+    transform-style: preserve-3d;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, opacity 0.42s ease;
+    background-color: var(--bg-card) !important;
+    border-color: var(--border-col) !important;
+    color: var(--text-main) !important;
+  }
+  .js .rvu-dish-card.rvu-reveal-pending {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  .rvu-dish-card.rvu-reveal-visible {
+    opacity: 1;
+    transform: perspective(900px) rotateX(var(--tilt-rx)) rotateY(var(--tilt-ry)) translate3d(0, 0, 0);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .rvu-dish-card:hover {
+    transform: perspective(900px) rotateX(var(--tilt-rx)) rotateY(var(--tilt-ry)) translate3d(0, -3px, 0);
+    box-shadow: var(--card-hover-shadow);
+    transition-delay: 0ms;
+  }
+  .rvu-dish-glare {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    opacity: var(--glare-opacity);
+    transition: opacity 0.2s ease;
+    background: radial-gradient(
+      circle 220px at var(--glare-x) var(--glare-y),
+      color-mix(in srgb, var(--brand-accent) 26%, transparent) 0%,
+      transparent 70%
+    );
+  }
+
+  .rvu-pill-tabs .nav-link {
+    font-weight: 700;
+    font-size: 0.82rem;
+    border-radius: 999px;
+    color: var(--text-main);
+    background-color: var(--bg-alt);
+    margin-right: 0.35rem;
+    margin-bottom: 0.35rem;
+    transition: background-color 0.16s ease, color 0.16s ease;
+  }
+  .rvu-pill-tabs .nav-link.active {
+    background-color: var(--brand-anchor);
+    color: var(--c-ffffff);
+  }
+
+  .rvu-ticket-perforation {
+    border-top: 2px dashed var(--border-col);
+    position: relative;
+  }
+
+  /* Smooth Slide-In Offcanvas Drawer & Modal Entrance Animations */
+  @keyframes rvuSlideInRight {
+    from { transform: translateX(100%); opacity: 0.6; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  .rvu-offcanvas-animate {
+    animation: rvuSlideInRight 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes rvuModalPopIn {
+    from { transform: scale(0.95) translateY(8px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+  }
+  .rvu-modal-animate {
+    animation: rvuModalPopIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes rvuSvgFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .rvu-svg-artwork {
+    animation: rvuSvgFadeIn 0.3s ease-in forwards;
+  }
+
+  @keyframes rvuPulseDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.85); }
+  }
+  .rvu-live-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: rvuPulseDot 1.6s infinite ease-in-out;
+  }
+
+  @keyframes rvuNewTicketPulse {
+    0%, 100% { box-shadow: 0 0 0 0 var(--a-f59e0b-65); border-color: var(--brand-accent); }
+    50% { box-shadow: 0 0 0 6px var(--a-f59e0b-00); border-color: var(--brand-cta); }
+  }
+  .rvu-new-ticket-pulse {
+    animation: rvuNewTicketPulse 1.4s infinite ease-in-out;
+    border-width: 2px !important;
+  }
+
+  .rvu-mobile-bottom-nav {
+    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+    z-index: 1030;
+  }
+
+  /* Self-Hosted Local Fallback Typography (RVU Sans) */
+  @font-face {
+    font-family: 'RVU Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: local('Inter'), local('SF Pro Text'), local('Segoe UI'), local('Roboto'), local('Helvetica Neue'), local('Arial');
+  }
+  @font-face {
+    font-family: 'RVU Sans';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: local('Inter SemiBold'), local('SF Pro Text Semibold'), local('Segoe UI Semibold'), local('Roboto Medium'), local('Helvetica Neue Medium'), local('Arial');
+  }
+  @font-face {
+    font-family: 'RVU Sans';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: local('Inter Bold'), local('SF Pro Text Bold'), local('Segoe UI Bold'), local('Roboto Bold'), local('Helvetica Neue Bold'), local('Arial Bold');
+  }
+  @font-face {
+    font-family: 'RVU Sans';
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: local('Inter ExtraBold'), local('SF Pro Display Heavy'), local('Segoe UI Bold'), local('Roboto Black'), local('Arial Black');
+  }
+
+  :root {
+    --bs-body-font-family: 'RVU Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html.rvu-scroll-locked,
+  body.rvu-scroll-locked {
+    overflow-x: clip !important;
+    overflow-y: hidden !important;
+    overscroll-behavior: contain;
+  }
+
+  body {
+    font-family: var(--bs-body-font-family) !important;
+  }
+
+  /* Keep content and toasts clear of the fixed mobile bottom navigation */
+  @media (max-width: 767.98px) {
+    .rvu-has-bottom-nav {
+      padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px)) !important;
+    }
+    .rvu-toast-lift {
+      bottom: calc(5rem + env(safe-area-inset-bottom, 0px)) !important;
+    }
+  }
+
+  /* Boarding pass print layout: only the chosen pass is printed */
+  @media print {
+    body * { visibility: hidden !important; }
+    .rvu-print-target, .rvu-print-target * { visibility: visible !important; }
+    .rvu-print-target { position: absolute; inset: 0 0 auto 0; box-shadow: none !important; }
+    .rvu-print-target .btn { display: none !important; }
+  }
+
+  /* Respect prefers-reduced-motion globally */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto !important;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .rvu-dish-card,
+    .rvu-dish-card:hover,
+    .rvu-dish-card.rvu-reveal-pending,
+    .rvu-dish-card.rvu-reveal-visible {
+      opacity: 1 !important;
+      transform: none !important;
+      will-change: auto !important;
+    }
+    .rvu-dish-glare {
+      display: none !important;
+    }
+  }
+
+/* Keep long text inside cards on small phones (no horizontal overflow). */
+.rvu-card,
+.rvu-surface-box {
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================================================
+   Redesign layer: focus, press, disabled and typography rules.
+   Applies to every screen. Colours come only from the tokens above.
+   ========================================================================= */
+:root { --focus-ring: var(--c-111827); }
+:root[data-bs-theme="dark"],
+:root[data-theme="dark"] { --focus-ring: var(--brand-accent-bright); }
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.btn:active:not(:disabled):not(.disabled) {
+  transform: translateY(1px);
+}
+.btn:disabled,
+.btn.disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+h1, h2, h3, .display-6 {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+::selection {
+  background-color: var(--brand-accent);
+  color: var(--brand-accent-text);
+}
+.fs-5 {
+  font-variant-numeric: tabular-nums;
+}
+html {
+  scrollbar-color: var(--border-col) var(--bg-page);
+}
+
+/* Student tabs (Order Food / Active Orders): the selected tab is filled coral,
+   the others are outlined. !important overrides Bootstrap's pill colours, which
+   load after this stylesheet. Also applies to the canteen filter tabs. */
+.rvu-pill-tabs .nav-link {
+  background-color: transparent !important;
+  border: 1px solid var(--border-col) !important;
+  color: var(--text-main) !important;
+}
+.rvu-pill-tabs .nav-link:hover {
+  background-color: var(--bg-alt) !important;
+}
+.rvu-pill-tabs .nav-link.active {
+  background-color: var(--brand-cta) !important;
+  border-color: var(--brand-cta) !important;
+  color: var(--c-ffffff) !important;
+}
+
+/* =========================================================================
+   Emphasis buttons on dark surfaces and quantity controls.
+   Dark mode: the dark anchor fill blended into the card, so the buttons get a
+   lighter slate fill with a visible edge. Light mode keeps the original fill.
+   Quantity groups (− n +): equal gaps, separate rounded boxes, no shared borders.
+   ========================================================================= */
+:root[data-bs-theme="dark"] .rvu-btn-emerald {
+  background-color: var(--c-1f2937);
+  border-color: var(--c-6b7280);
+  color: var(--c-ffffff);
+}
+:root[data-bs-theme="dark"] .rvu-btn-emerald:hover,
+:root[data-bs-theme="dark"] .rvu-btn-emerald:focus-visible {
+  background-color: var(--c-6b7280);
+  border-color: var(--c-6b7280);
+}
+
+.btn-group.btn-group-sm {
+  gap: 0.375rem;
+}
+.btn-group.btn-group-sm > .btn {
+  margin-left: 0 !important;
+  border-radius: 0.5rem !important;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-group.btn-group-sm > .btn.disabled {
+  min-width: 2.5rem;
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-col) !important;
+  color: var(--text-main) !important;
+  opacity: 1 !important;
+}

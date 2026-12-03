@@ -1,0 +1,24 @@
+# Who must review a Pull Request that touches a file.
+# Step 1: replace each placeholder with the real GitHub username of that person.
+# Step 2: remove the leading "# " from the lines below so GitHub applies them.
+# Each file has exactly one owner, as listed in README.md under "Who owns what".
+
+# index.html                      @PERSON_1_GITHUB
+# src/app.jsx                     @PERSON_1_GITHUB
+# src/auth.jsx                    @PERSON_1_GITHUB
+# src/student-orders.jsx          @PERSON_1_GITHUB
+
+# src/student-menu.jsx            @PERSON_2_GITHUB
+# src/student-tray.jsx            @PERSON_2_GITHUB
+# src/student-dialogs.jsx         @PERSON_2_GITHUB
+# src/student-about.jsx           @PERSON_2_GITHUB
+
+# src/vendor.jsx                  @PERSON_3_GITHUB
+# src/vendor-queue.jsx            @PERSON_3_GITHUB
+# src/vendor-tabs.jsx             @PERSON_3_GITHUB
+# src/components.jsx              @PERSON_3_GITHUB
+
+# src/config.js                   @PERSON_4_GITHUB
+# src/utils.js                    @PERSON_4_GITHUB
+# src/gateway.jsx                 @PERSON_4_GITHUB
+# src/styles.css                  @PERSON_4_GITHUB
