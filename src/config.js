@@ -1,4 +1,4 @@
-/* Campus config, menu catalogue, slots and holidays. Owner: Person 3 */
+/* Campus config, menu catalogue, slots and holidays. Owner: Person 4 */
 // Storage safety: never crash if the browser blocks storage or it is full (falls back to memory).
 ['localStorage', 'sessionStorage'].forEach((name) => {
   const mem = new Map();
@@ -44,7 +44,6 @@ const DELIVERY_FEE = 20;
 // Kitchens stop taking orders at this IST time (minutes after midnight). 19:45 = 7:45 PM.
 const KITCHEN_CLOSE_MINS = 19 * 60 + 45;
 const KITCHEN_CLOSE_LABEL = '7:45 PM';
-// Today's combo. Both ids must exist in DEFAULT_MENU_ITEMS and both items must be in stock.
 // Campus Dining Supervisor login (all 3 canteens). Only a salted hash is stored.
 const ADMIN_PIN_AUTH = { pinSalt: '1abec4a223eac16121b530ef96ee1b31', pinHash: '8588d2789cc367e44f12d103a7dc84fa3cb809908e88ad1e1ed281eebfb4ec6d' };
 // Iterations for PIN hashing (PBKDF2-SHA256).
@@ -54,6 +53,7 @@ const PIN_LENGTH = 8;
 const PIN_MAX_TRIES = 5;
 const PIN_LOCK_MS = 60 * 1000;
 
+// Today's combo. Both ids must exist in DEFAULT_MENU_ITEMS and both items must be in stock.
 const CAMPUS_COMBO_CONFIG = { sandwichId: 'hs-4', pastryId: 'mm-1', concession: 30 };
 
 /**

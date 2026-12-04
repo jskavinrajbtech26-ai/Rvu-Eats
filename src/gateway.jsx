@@ -69,7 +69,7 @@ function CampusAccessGateway({ theme, setTheme }) {
           vendorCanteen === 'all-admin'
             ? 'Campus Dining Supervisor'
             : CANTEEN_META[vendorCanteen]?.name
-        }. ${fails >= PIN_MAX_TRIES ? 'Locked for 60 seconds.' : `${PIN_MAX_TRIES - fails} tries left.`}`
+        }. ${fails >= PIN_MAX_TRIES ? `Locked for ${PIN_LOCK_MS / 1000} seconds.` : `${PIN_MAX_TRIES - fails} tries left.`}`
       );
       return;
     }
@@ -241,6 +241,7 @@ function CampusAccessGateway({ theme, setTheme }) {
                     <input
                       id="gw-student-name"
                       type="text"
+                      autoComplete="name"
                       maxLength={50}
                       value={studentName}
                       onChange={(e) => {
@@ -290,6 +291,7 @@ function CampusAccessGateway({ theme, setTheme }) {
                     <input
                       id="gw-student-email"
                       type="email"
+                      autoComplete="email"
                       value={studentEmail}
                       onChange={(e) => {
                         setStudentEmail(e.target.value);
@@ -344,9 +346,9 @@ function CampusAccessGateway({ theme, setTheme }) {
                       }}
                       className="form-select fw-semibold"
                     >
-                      <option value="mm-foods">MM Foods (Campus Bakery)</option>
-                      <option value="big-mingos">Big Mingos (Indian Kitchen)</option>
-                      <option value="haris-sandwich">Hari&apos;s Super Sandwich</option>
+                      {Object.values(CANTEEN_META).map((c) => (
+                        <option key={c.id} value={c.id}>{c.name}</option>
+                      ))}
                       <option value="all-admin">Campus Dining Supervisor (All 3)</option>
                     </select>
                   </div>
@@ -356,7 +358,6 @@ function CampusAccessGateway({ theme, setTheme }) {
                       <label htmlFor="gw-vendor-pin" className="form-label small fw-bold mb-0">
                         8-Character Kitchen PIN *
                       </label>
-                      
                     </div>
                     <div className="input-group">
                       <span className="input-group-text">
@@ -365,6 +366,7 @@ function CampusAccessGateway({ theme, setTheme }) {
                       <input
                         id="gw-vendor-pin"
                         type="password"
+                        autoComplete="off"
                         maxLength={PIN_LENGTH}
                         value={vendorPin}
                         onChange={(e) => {
