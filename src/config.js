@@ -46,7 +46,7 @@ const KITCHEN_CLOSE_MINS = 19 * 60 + 45;
 const KITCHEN_CLOSE_LABEL = '7:45 PM';
 // Today's combo. Both ids must exist in DEFAULT_MENU_ITEMS and both items must be in stock.
 // Campus Dining Supervisor login (all 3 canteens). Only a salted hash is stored.
-const ADMIN_PIN_AUTH = { pinSalt: '388fd6846458fb62c96385b962e84c54', pinHash: '9ab41b889613939eab792588debf112cddb9931cbeeec1d9feec7eadf5e6f00a' };
+const ADMIN_PIN_AUTH = { pinSalt: '1abec4a223eac16121b530ef96ee1b31', pinHash: '8588d2789cc367e44f12d103a7dc84fa3cb809908e88ad1e1ed281eebfb4ec6d' };
 // Iterations for PIN hashing (PBKDF2-SHA256).
 const PIN_HASH_ITERATIONS = 200000;
 // Kitchen PINs are 8 random characters. After 5 wrong tries the login waits 60 seconds.
@@ -115,24 +115,24 @@ const CANTEEN_META = {
   'mm-foods': {
     id: 'mm-foods',
     name: 'MM Foods',
-    pinSalt: 'dac2bbed146a8dab449348956c727a32',
-    pinHash: '54247a94cfa875be3cd5be124c5fa1f3a86a5fe1d8d7655b574daad502b629d3',
+    pinSalt: '1b25dcddb632d4f8cdd31cf5ff3d1ae3',
+    pinHash: 'b93aac5a5381b48429a45c03a8fc93c082624a81afea16a51b437811eeaf133a',
     windowLabel: 'MM Foods Express Window #2 (North Wing)',
     accent: '#D97706'
   },
   'big-mingos': {
     id: 'big-mingos',
     name: 'Big Mingos',
-    pinSalt: '1b88d7a9b736da76e61e6645e115e88c',
-    pinHash: '074d2dbb531d23fd1f63e806240a158f7711eaa56775a1ab099a9cd2f0a190f0',
+    pinSalt: '27c1efb741049613fcba179382a4c4c3',
+    pinHash: '7c28c71be1e2fed7536f42129e85e03d7cf21d6484782d1d27891604ab468794',
     windowLabel: 'Big Mingos Express Window #1 (Main Food Court)',
     accent: '#064E3B'
   },
   'haris-sandwich': {
     id: 'haris-sandwich',
     name: "Hari\u2019s Super Sandwich",
-    pinSalt: 'eeb25834c8ac7593683d02adf7e88255',
-    pinHash: '7a2479811d7aad3f9c13aa64c927a8c64020fb00ac402784390e342715b09c41',
+    pinSalt: '65866980bcac24e12ef13c143c52700a',
+    pinHash: '883315d587b41b534c212b0b344ef00bb4c20a847d6df4ec1660eb6adbaf0ae6',
     windowLabel: "Hari\u2019s Express Counter #3 (Quadrangle Side)",
     accent: '#C2410C'
   }
